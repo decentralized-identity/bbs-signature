@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-17T00:26:25.424778+00:00",
+  "timestamp": "2026-12-03T00:34:36.662354+00:00",
   "repo": "decentralized-identity/bbs-signature",
   "labels": [
     {
@@ -7514,14 +7514,30 @@
       "id": "I_kwDOF8lax88AAAABfk0ypQ",
       "title": "Fgnfififi",
       "url": "https://github.com/decentralized-identity/bbs-signature/issues/351",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "carteraf05-code",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "Uejrjj4rjjrjt\n",
       "createdAt": "2026-11-16T04:08:13Z",
-      "updatedAt": "2026-11-16T04:08:13Z",
+      "updatedAt": "2026-12-02T21:14:44Z",
+      "closedAt": "2026-12-02T21:14:44Z",
+      "comments": []
+    },
+    {
+      "number": 352,
+      "id": "I_kwDOF8lax88AAAABkpwXsg",
+      "title": "KeyGen: test vectors use a `key_dst` other than the default, and no vector covers the default",
+      "url": "https://github.com/decentralized-identity/bbs-signature/issues/352",
+      "state": "OPEN",
+      "author": "Wind4Greg",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The KeyGen operation (Section \"Secret Key\") says:\n\n```\n- key_dst (OPTIONAL), an octet string representing the domain separation\n                      tag. Defaults to the octet string\n                      ciphersuite_id || \"KEYGEN_DST_\" if not supplied.\n```\n\nThe key pair test vectors for both ciphersuites instead pass an explicit `key_dst` \"defined by `api_id || KEYGEN_DST_`\". The fixtures' `keyDst` values decode to:\n\n- SHA-256: `BBS_BLS12381G1_XMD:SHA-256_SSWU_RO_H2G_HM2S_KEYGEN_DST_`\n- SHAKE-256: `BBS_BLS12381G1_XOF:SHAKE-256_SSWU_RO_H2G_HM2S_KEYGEN_DST_`\n\nThe default in the text, which is also the default in `tooling/keygen` (`KEYGEN_DST`), is:\n\n- SHA-256: `BBS_BLS12381G1_XMD:SHA-256_SSWU_RO_KEYGEN_DST_`\n- SHAKE-256: `BBS_BLS12381G1_XOF:SHAKE-256_SSWU_RO_KEYGEN_DST_`\n\nThis causes two problems:\n\n1. **No vector checks the default.** An implementation that gets the default wrong still passes every test vector.\n2. **The vectors look like the default.** Because the vectors' value differs from the default only by `H2G_HM2S_`, implementers can easily take it for the default. I made exactly this mistake in my own implementation: it defaults to `api_id || \"KEYGEN_DST_\"` and passes all the vectors.\n\nLow impact: `key_dst` is only used by KeyGen, so this only affects reproducing an SK from `key_material` across implementations. Signatures and proofs are unaffected.\n\nKeyGen is defined at the ciphersuite level, not per interface, so `ciphersuite_id` looks like the right default. If so, I'd suggest one of the following:\n\n- **(a)** Change the key pair test vectors to omit `key_dst`, so they use the default `ciphersuite_id || \"KEYGEN_DST_\"`. This changes the vector SK and PK.\n- **(b)** Keep the current vectors and add one vector per ciphersuite that uses the default `key_dst`. Also add a sentence explaining that the existing vectors deliberately supply a non-default `key_dst`.\n\nIf the intended default is actually `api_id || \"KEYGEN_DST_\"`, then the KeyGen text and `tooling/keygen` need updating instead. KeyGen also doesn't currently take `api_id` as an input or parameter.",
+      "createdAt": "2026-12-02T21:14:26Z",
+      "updatedAt": "2026-12-02T21:14:26Z",
       "closedAt": null,
       "comments": []
     }
