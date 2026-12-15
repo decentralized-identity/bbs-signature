@@ -1199,7 +1199,7 @@ Procedure:
 
 This document defines a BBS Interface to be a set of operations that use the core functions defined in (#core-operations), to generate and validate BBS signatures and proofs. These core operations require a set of generators, and optionally, a set of scalars representing the messages.
 
-The Interface operations are tasked with creating the generators, as well as mapping the received set of messages to a set of scalar values. The created generators MUST follow the requirements listed in (#defining-new-generators). If a set of messages is supplied, the mapping to scalars procedure MUST follow the requirements listed in (#define-a-new-map-to-scalar).
+The Interface operations are tasked with creating the generators, as well as mapping the received set of messages to a set of scalar values. For a ciphersuite that defines its own proof operations (see (#defining-new-ciphersuites)), the proof operations are those defined by the document that defines the ciphersuite, in place of `CoreProofGen` and `CoreProofVerify`. The created generators MUST follow the requirements listed in (#defining-new-generators). If a set of messages is supplied, the mapping to scalars procedure MUST follow the requirements listed in (#define-a-new-map-to-scalar).
 
 Each Interface MUST also define a unique identifier as a parameter, called `api_id`. It is RECOMMENDED from the operations that create generators and map messages to scalars, to also define a unique identifiers (see (#interface-utilities)). Assuming that `CREATE_GENERATORS_ID` is the unique identifier of the operation that creates the generators and `MAP_TO_SCALAR_ID` is the unique identifier of the operation that maps the messages to scalars, the RECOMMENDED format for the `api_id` is the following:
 
@@ -1854,7 +1854,7 @@ On the other hand, data confidentiality cannot be broken, even by adversaries wi
 
 # Ciphersuites
 
-This section defines the format for a BBS ciphersuite. It also gives concrete ciphersuites based on the BLS12-381 pairing-friendly elliptic curve [@I-D.irtf-cfrg-pairing-friendly-curves].
+This section defines the format for a BBS ciphersuite. It also gives a concrete ciphersuite based on the BLS12-381 pairing-friendly elliptic curve [@I-D.irtf-cfrg-pairing-friendly-curves]. Other documents can define further ciphersuites as described in (#defining-new-ciphersuites).
 
 ## Ciphersuite Format
 
@@ -1905,15 +1905,25 @@ a function that returns the point P in the elliptic curve E1 corresponding to th
 - octets\_to\_point\_E2:
 a function that returns the point P in the elliptic curve E2 corresponding to the canonical representation ostr, or INVALID if ostr is not a valid output of `point_to_octets_E2`.
 
-## BLS12-381 Ciphersuites
+## Defining New Ciphersuites {#defining-new-ciphersuites}
 
-The following two ciphersuites are based on the BLS12-381 elliptic curves defined in Section 4.2.1 of [@I-D.irtf-cfrg-pairing-friendly-curves]. The estimated security level of both suites in bits (measured based on the best known attacks against the discrete logarithm problem) is `k = 117` [@ZCASH-REVIEW]. The number of bits of the order `r`, of the G1 and G2 subgroups, is `log2(r) = 255`. The base points `BP1` and `BP2` of G1 and G2 are the points `BP` and `BP'` correspondingly, as defined in Section 4.2.1 of [@I-D.irtf-cfrg-pairing-friendly-curves]. For completeness, BLS12-381 and the relevant functionality (base points `BP1` and `BP2`, the pairing `h` as well as the point encoding and decoding operations) are defined in (#the-bls12-381-curve).
+Other documents can define further ciphersuites. A document that defines a new ciphersuite MUST:
 
-The first ciphersuite uses the hash-to-curve suite `BLS12381G1_XOF:SHAKE-256_SSWU_RO_`, defined by this document in (#bls12-381-g1), which is based on the SHAKE-256 extendable output function, as defined in Section 6.2 of [@!SHA3].
+1. give it a `ciphersuite_id` in the format of (#ciphersuite-id) that differs from the `ciphersuite_id` of every ciphersuite already defined;
+2. define every parameter and serialization function listed in (#additional-parameters);
+3. if its `hash_to_curve_suite` is not defined in [@!RFC9380], define that suite following Section 8.9 of [@!RFC9380], with test vectors;
+4. state which proof operations the ciphersuite uses: either `CoreProofGen` and `CoreProofVerify` of this document, or proof generation and verification operations that the document defines or cites, including the proof encoding; and
+5. give test vectors in the format of (#test-vectors).
 
-The second ciphersuite uses the hash-to-curve suite `BLS12381G1_XMD:SHA-256_SSWU_RO_`, defined in Section 8.8.1 of the [@!RFC9380] document, which is based on the SHA-256, as defined in Section 6.2 of [@!SHA2].
+A ciphersuite whose proofs do not use `CoreProofGen` and `CoreProofVerify` SHOULD indicate its proof operations in `ADD_INFO`, so that its `ciphersuite_id` identifies them.
 
-For both ciphersuites defined in this section, the fixed point `P1` of G1 is defined as the output of the `create_generators` procedure defined in (#generators-calculation) instantiated with the parameters defined by each ciphersuite, with the inputs `count = 1`, not supplying an `api_id` value and making use of the following "Definitions" for the `seed_dst`, `generator_dst` and `generator_seed` variables;
+## BLS12-381 Ciphersuite {#bls12-381-ciphersuites}
+
+The following ciphersuite is based on the BLS12-381 elliptic curves defined in Section 4.2.1 of [@I-D.irtf-cfrg-pairing-friendly-curves]. The estimated security level of the ciphersuite in bits (measured based on the best known attacks against the discrete logarithm problem) is `k = 117` [@ZCASH-REVIEW]. The number of bits of the order `r`, of the G1 and G2 subgroups, is `log2(r) = 255`. The base points `BP1` and `BP2` of G1 and G2 are the points `BP` and `BP'` correspondingly, as defined in Section 4.2.1 of [@I-D.irtf-cfrg-pairing-friendly-curves]. For completeness, BLS12-381 and the relevant functionality (base points `BP1` and `BP2`, the pairing `h` as well as the point encoding and decoding operations) are defined in (#the-bls12-381-curve).
+
+The ciphersuite uses the hash-to-curve suite `BLS12381G1_XMD:SHA-256_SSWU_RO_`, defined in Section 8.8.1 of the [@!RFC9380] document, which is based on the SHA-256, as defined in Section 6.2 of [@!SHA2].
+
+For the ciphersuite defined in this section, the fixed point `P1` of G1 is defined as the output of the `create_generators` procedure defined in (#generators-calculation) instantiated with the parameters defined by the ciphersuite, with the inputs `count = 1`, not supplying an `api_id` value and making use of the following "Definitions" for the `seed_dst`, `generator_dst` and `generator_seed` variables;
 
 ```
 - seed_dst: ciphersuite_id || "H2G_HM2S_SIG_GENERATOR_SEED_" where
@@ -1928,39 +1938,6 @@ For both ciphersuites defined in this section, the fixed point `P1` of G1 is def
 ```
 
 In the above, `ciphersuite_id` is the unique identifier defined by each ciphersuite. Note that the `P1` point is independent from the BBS Interface that may use it and it remains constant for each ciphersuite. The similarity of the above "Definitions" with the Interface identifier (`api_id`) defined in (#bbs-signatures-interface), is only for compatibility reasons with previous versions of this document.
-
-Note that these two ciphersuites differ only in the hash-to-curve suites used. The hash-to-curve suites differ in the `expand_message` variant and underlying hash function. More concretely, the `BLS12-381-SHAKE-256` ciphersuite ((#bls12-381-shake-256)) makes use of `expand_message_xof` with SHAKE-256, while `BLS12-381-SHA-256` ((#bls12-381-sha-256)) makes use of `expand_message_xmd` with SHA-256. Curve parameters are common between the two ciphersuites.
-
-### BLS12-381-SHAKE-256
-
-**Basic parameters**:
-
-- ciphersuite\_id: "BBS\_BLS12381G1\_XOF:SHAKE-256\_SSWU\_RO\_"
-
-- octet\_scalar\_length: 32, based on the RECOMMENDED approach of `ceil(log2(r)/8)`.
-
-- octet\_point\_length: 48, based on the RECOMMENDED approach of `ceil(log2(p)/8)`.
-
-- hash\_to\_curve\_suite: "BLS12381G1\_XOF:SHAKE-256\_SSWU\_RO\_" as defined in (#bls12-381-g1) for the G1 subgroup.
-
-- expand\_len: 48 ( `= ceil((ceil(log2(r))+k)/8)`)
-
-- P1: the following point of G1, serialized using the point\_to\_octets\_E1 procedure defined by this ciphersuite and hex encoded
-    ```
-    P1 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.P1 }}'
-    ```
-
-- h: the optimal Ate pairing (Appendix A.2 of [@I-D.irtf-cfrg-pairing-friendly-curves]), defined in (#optimal-ate-pairing).
-
-**Serialization functions**:
-
-- point\_to\_octets\_E1: as defined in (#point-serialization) for points of the curve `E1` (which follows the format documented in Appendix C.1 of [@I-D.irtf-cfrg-pairing-friendly-curves] for the `E1` elliptic curve, using compression).
-
-- point\_to\_octets\_E2: as defined in (#point-serialization) for points of the curve `E2` (which follows the format documented in Appendix C.1 of [@I-D.irtf-cfrg-pairing-friendly-curves] for the `E2` elliptic curve, using compression).
-
-- octets\_to\_point\_E1: as defined in (#point-de-serialization) (which follows the format documented in Appendix C.2 of [@I-D.irtf-cfrg-pairing-friendly-curves]), returning INVALID if the resulting point is not in `E1`.
-
-- octets\_to\_point\_E2: as defined in (#point-de-serialization) (which follows the format documented in Appendix C.2 of [@I-D.irtf-cfrg-pairing-friendly-curves]), returning INVALID if the resulting point is not in `E2`.
 
 ### BLS12-381-SHA-256
 
@@ -2014,7 +1991,7 @@ mocked_calculate_random_scalars(count) :=
 
 The `mocked_calculate_random_scalars` operation will be used in place of `calculate_random_scalars` during the `CoreProofGen` operation.
 
-**Note** For the `BLS12-381-SHA-256` ciphersuite ((#bls12-381-sha-256)), if more than 170 mocked random scalars are required, the operation will return INVALID. Similarly, for the `BLS12-381-SHAKE-256` ciphersuite ((#bls12-381-shake-256)), if more than 1365 mocked random scalars are required, the operation will return INVALID. For the purpose of describing `ProofGen` ((#proof-generation-proofgen)) test vectors, those limits are inconsequential.
+**Note** For the `BLS12-381-SHA-256` ciphersuite ((#bls12-381-sha-256)), if more than 170 mocked random scalars are required, the operation will return INVALID. For the purpose of describing `ProofGen` ((#proof-generation-proofgen)) test vectors, this limit is inconsequential.
 
 ```
 seeded_scalars = seeded_random_scalars(SEED, DST, count)
@@ -2056,7 +2033,7 @@ Procedure:
 
 ## Messages
 
-The following messages are used by the test vectors of both ciphersuites (unless otherwise stated). All the listed messages represent hex-encoded octet strings.
+The following messages are used by the test vectors (unless otherwise stated). All the listed messages represent hex-encoded octet strings.
 
 ```
 m_1 = h'{{ $messages[0] }}'
@@ -2069,251 +2046,6 @@ m_7 = h'{{ $messages[6] }}'
 m_8 = h'{{ $messages[7] }}'
 m_9 = h'{{ $messages[8] }}'
 m_10 = h'{{ $messages[9] }}'
-```
-
-## BLS12-381-SHAKE-256 Test Vectors
-
-Test vectors of the `BLS12-381-SHAKE-256` ciphersuite defined in (#bls12-381-shake-256). Further fixtures are available in (#bls12-381-shake-256-ciphersuite).
-
-### Key Pair
-
-Following the procedure defined in (#secret-key) with an input `key_material` value as follows
-
-```
-key_material = h'{{ $KeyPairFixtures.bls12-381-shake-256.keypair.keyMaterial }}'
-```
-the following `key_info` value
-```
-key_info = h'{{ $KeyPairFixtures.bls12-381-shake-256.keypair.keyInfo }}'
-```
-and the following `key_dst` value, defined by `api_id || KEYGEN_DST_`, where `api_id` the identifier of the BBS Interface defined in (#bbs-signatures-interface), using the `BLS12-381-SHAKE-256` ciphersuite defined in (#bls12-381-shake-256), meaning that `api_id = BBS_BLS12381G1_XOF:SHAKE-256_SSWU_RO_H2G_HM2S_`,
-
-```
-key_dst = h'{{ $KeyPairFixtures.bls12-381-shake-256.keypair.keyDst }}'
-```
-
-Outputs the following SK value
-
-```
-SK = 0x{{ $KeyPairFixtures.bls12-381-shake-256.keypair.keyPair.secretKey }}
-```
-
-Following the procedure defined in (#public-key) with an input SK value as above produces the following PK value
-
-```
-PK = h'{{ $KeyPairFixtures.bls12-381-shake-256.keypair.keyPair.publicKey }}'
-```
-
-### Map Messages to Scalars
-
-The messages in (#messages-1) are mapped to scalars during the Sign, Verify, ProofGen and ProofVerify operations. Presented below, are the output scalar values of the messages\_to\_scalars operation ((#messages-to-scalars)), on input the messages defined in (#messages-1) and the `api_id` defined in (#bbs-signatures-interface), using the `BLS12-381-SHAKE-256` ciphersuite defined in (#bls12-381-shake-256), meaning that `api_id = BBS_BLS12381G1_XOF:SHAKE-256_SSWU_RO_H2G_HM2S_`. Each output scalar value is encoded to octets using I2OSP and represented in big endian order,
-
-```
-msg_scalar_1 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[0].scalar }}
-msg_scalar_2 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[1].scalar }}
-msg_scalar_3 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[2].scalar }}
-msg_scalar_4 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[3].scalar }}
-msg_scalar_5 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[4].scalar }}
-msg_scalar_6 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[5].scalar }}
-msg_scalar_7 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[6].scalar }}
-msg_scalar_8 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[7].scalar }}
-msg_scalar_9 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[8].scalar }}
-msg_scalar_10 = 0x{{ $MapMessageToScalarFixtures.bls12-381-shake-256.MapMessageToScalarAsHash.cases[9].scalar }}
-```
-
-### Message Generators
-
-Following the procedure defined in (#generators-calculation) for the `BLS12-381-SHAKE-256` suite ((#bls12-381-shake-256)), with an input count value of 11 and an `api_id` value of `api_id = BBS_BLS12381G1_XOF:SHAKE-256_SSWU_RO_H2G_HM2S_` (as defined in (#bbs-signatures-interface) for the `BLS12-381-SHAKE-256` ciphersuite), outputs the following values (note that the first one corresponds to `Q_1`, while the next 10, to the message generators `H_1, ..., H_10`).
-
-```
-Q_1 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.Q1 }}'
-H_1 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[0] }}'
-H_2 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[1] }}'
-H_3 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[2] }}'
-H_4 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[3] }}'
-H_5 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[4] }}'
-H_6 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[5] }}'
-H_7 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[6] }}'
-H_8 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[7] }}'
-H_9 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[8] }}'
-H_10 = h'{{ $generatorFixtures.bls12-381-shake-256.generators.MsgGenerators[9] }}'
-```
-### Signature Fixtures
-
-This section presents test vectors for the `Sign` operation, as defined in (#signature-generation-sign), for the `BLS12-381-SHAKE-256` ciphersuite ((#bls12-381-shake-256)).
-
-#### Valid Single Message Signature
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature001.messages[0] }}'
-
-SK = 0x{{ $signatureFixtures.bls12-381-shake-256.signature001.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature001.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature001.header }}'
-
-B = h'{{ $signatureFixtures.bls12-381-shake-256.signature001.trace.B }}'
-domain = 0x{{ $signatureFixtures.bls12-381-shake-256.signature001.trace.domain }}
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature001.signature }}'
-```
-
-#### Valid Multi-Message Signature
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.messages[9] }}'
-
-SK = 0x{{ $signatureFixtures.bls12-381-shake-256.signature004.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.header }}'
-
-B = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.trace.B }}'
-domain = 0x{{ $signatureFixtures.bls12-381-shake-256.signature004.trace.domain }}
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature004.signature }}'
-```
-
-### Proof Fixtures
-
-This section presents test vectors for the `ProofGen` operation, as defined in (#proof-generation-proofgen), for the `BLS12-381-SHAKE-256` ciphersuite ((#bls12-381-shake-256)).
-
-For the generation of the following test vectors, the `mocked_calculate_random_scalars` defined in (#mocked-random-scalars) is used, in place of the `calculate_random_scalars` operation, with the following `SEED` value (hex encoding of the ASCII-encoded 30 first digits of pi)
-
-```
-SEED =
-     h'332e313431353932363533353839373933323338343632363433333833323739'
-```
-
-and the domain separation tag `DST = api_id || "MOCK_RANDOM_SCALARS_DST_"`, where `api_id` is the identifier of the BBS Interface defined in (#bbs-signatures-interface), i.e., `api_id = ciphersuite_id || H2G_HM2S_`, where `ciphersuite_id` is the unique identifier of the `BLS12-381-SHAKE-256` ciphersuite as defined in (#bls12-381-shake-256) and `"MOCK_RANDOM_SCALARS_DST_"` is an ASCII string composed of 24 bytes. More specifically,
-
-```
-DST =
-"BBS_BLS12381G1_XOF:SHAKE-256_SSWU_RO_H2G_HM2S_MOCK_RANDOM_SCALARS_DST_"
-```
-
-Given the above `SEED` and `DST` values, the first 10 scalars (i.e., with `count = 10`) returned by the `mocked_calculate_random_scalars` operation will be,
-
-```
-random_scalar_1 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[0] }}
-random_scalar_2 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[1] }}
-random_scalar_3 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[2] }}
-random_scalar_4 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[3] }}
-random_scalar_5 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[4] }}
-random_scalar_6 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[5] }}
-random_scalar_7 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[6] }}
-random_scalar_8 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[7] }}
-random_scalar_9 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[8] }}
-random_scalar_10 = 0x{{ $MockRngFixtures.bls12-381-shake-256.mockedRng.mockedScalars[9] }}
-```
-
-#### Valid Single Message Proof
-
-```
-m_1 = h'{{ $proofFixtures.bls12-381-shake-256.proof001.messages[0] }}'
-
-public_key = h'{{ $proofFixtures.bls12-381-shake-256.proof001.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-shake-256.proof001.signature }}'
-header = h'{{ $proofFixtures.bls12-381-shake-256.proof001.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-shake-256.proof001.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-shake-256.proof001.disclosedIndexes }}
-
-random scalars:
-    r1 = 0x{{ $proofFixtures.bls12-381-shake-256.proof001.trace.random_scalars.r1 }}
-    r2 = 0x{{ $proofFixtures.bls12-381-shake-256.proof001.trace.random_scalars.r2 }}
-    e_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof001.trace.random_scalars.e_tilde }}
-    r1_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof001.trace.random_scalars.r1_tilde }}
-    r3_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof001.trace.random_scalars.r3_tilde }}
-    m_tilde_scalars: {{ $proofFixtures.bls12-381-shake-256.proof001.trace.random_scalars.m_tilde_scalars }}
-
-T1 = h'{{ $proofFixtures.bls12-381-shake-256.proof001.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-shake-256.proof001.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-shake-256.proof001.trace.domain }}
-
-proof = h'{{ $proofFixtures.bls12-381-shake-256.proof001.proof }}'
-```
-
-#### Valid Multi-Message, All Messages Disclosed Proof
-
-```
-m_1 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[0] }}'
-m_2 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[1] }}'
-m_3 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[2] }}'
-m_4 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[3] }}'
-m_5 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[4] }}'
-m_6 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[5] }}'
-m_7 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[6] }}'
-m_8 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[7] }}'
-m_9 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[8] }}'
-m_10 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.messages[9] }}'
-
-public_key = h'{{ $proofFixtures.bls12-381-shake-256.proof002.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-shake-256.proof002.signature }}'
-header = h'{{ $proofFixtures.bls12-381-shake-256.proof002.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-shake-256.proof002.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-shake-256.proof002.disclosedIndexes }}
-
-random scalars:
-    r1 = 0x{{ $proofFixtures.bls12-381-shake-256.proof002.trace.random_scalars.r1 }}
-    r2 = 0x{{ $proofFixtures.bls12-381-shake-256.proof002.trace.random_scalars.r2 }}
-    e_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof002.trace.random_scalars.e_tilde }}
-    r1_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof002.trace.random_scalars.r1_tilde }}
-    r3_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof002.trace.random_scalars.r3_tilde }}
-    m_tilde_scalars: {{ $proofFixtures.bls12-381-shake-256.proof002.trace.random_scalars.m_tilde_scalars }}
-
-T1 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-shake-256.proof002.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-shake-256.proof002.trace.domain }}
-
-proof = h'{{ $proofFixtures.bls12-381-shake-256.proof002.proof }}'
-```
-
-#### Valid Multi-Message, Some Messages Disclosed Proof
-
-```
-m_1 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[0] }}'
-m_2 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[1] }}'
-m_3 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[2] }}'
-m_4 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[3] }}'
-m_5 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[4] }}'
-m_6 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[5] }}'
-m_7 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[6] }}'
-m_8 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[7] }}'
-m_9 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[8] }}'
-m_10 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.messages[9] }}'
-
-public_key = h'{{ $proofFixtures.bls12-381-shake-256.proof003.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-shake-256.proof003.signature }}'
-header = h'{{ $proofFixtures.bls12-381-shake-256.proof003.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-shake-256.proof003.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-shake-256.proof003.disclosedIndexes }}
-
-random scalars:
-    r1 = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.r1 }}
-    r2 = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.r2 }}
-    e_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.e_tilde }}
-    r1_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.r1_tilde }}
-    r3_tilde = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.r3_tilde }}
-    m_tilde_scalars:
-        m~_1 = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.m_tilde_scalars[0] }}
-        m~_3 = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.m_tilde_scalars[1] }}
-        m~_5 = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.m_tilde_scalars[2] }}
-        m~_7 = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.m_tilde_scalars[3] }}
-        m~_8 = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.m_tilde_scalars[4] }}
-        m~_9 = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.random_scalars.m_tilde_scalars[5] }}
-
-T1 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-shake-256.proof003.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-shake-256.proof003.trace.domain }}
-
-proof = h'{{ $proofFixtures.bls12-381-shake-256.proof003.proof }}'
 ```
 
 ## BLS12381-SHA-256 Test Vectors
@@ -2585,61 +2317,6 @@ Additionally, the authors would like to acknowledge Jacques Traore, Antoine Duma
 
 {backmatter}
 
-# BLS12-381 hash\_to\_curve Definition Using SHAKE-256
-
-The following defines a hash\_to\_curve suite [@!RFC9380] for the BLS12-381 curve for both the G1 and G2 subgroups using the extendable output function (xof) of SHAKE-256 as per the guidance defined in section 8.9 of [@!RFC9380].
-
-Note the notation used in the below definitions is sourced from [@!RFC9380].
-
-## BLS12-381 G1
-
-The suite of `BLS12381G1_XOF:SHAKE-256_SSWU_RO_` is defined as follows:
-
-```
-* encoding type: hash_to_curve (Section 3 of
-                 RFC 9380)
-
-* E: y^2 = x^3 + 4
-
-* p: 0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f624
-     1eabfffeb153ffffb9feffffffffaaab
-
-* r: 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001
-
-* m: 1
-
-* k: 128
-
-* expand_message: expand_message_xof (Section 5.3.2 of
-                  RFC 9380)
-
-* hash: SHAKE-256
-
-* L: 64
-
-* f: Simplified SWU for AB == 0 (Section 6.6.3 of
-     RFC 9380)
-
-* Z: 11
-
-*  E': y'^2 = x'^3 + A' * x' + B', where
-
-      -  A' = 0x144698a3b8e9433d693a02c96d4982b0ea985383ee66a8d8e8981aef
-                d881ac98936f8da0e0f97f5cf428082d584c1d
-
-      -  B' = 0x12e2908d11688030018b12e8753eee3b2016c1f0f24f4070a0b9c14f
-                cef35ef55a23215a316ceaa5d1cc48e98e172be0
-
-*  iso_map: the 11-isogeny map from E' to E given in Appendix E.2 of
-            RFC 9380
-
-*  h_eff: 0xd201000000010001
-```
-
-Note that the `h_eff` values for this suite are copied from that defined for the `BLS12381G1_XMD:SHA-256_SSWU_RO_` suite defined in section 8.8.1 of [@!RFC9380].
-
-An optimized example implementation of the Simplified SWU mapping to the curve E' isogenous to BLS12-381 G1 is given in Appendix F.2 [@!RFC9380].
-
 # The BLS12-381 Curve
 
 This section defines BLS12-381. The definitions of this section have been originally described in [@I-D.irtf-cfrg-pairing-friendly-curves], where they are discussed in greater detail.
@@ -2848,236 +2525,6 @@ BBS Signatures offer an alternative model that solves the same problems that pro
 BBS signatures when applied to the problem space of identity credentials can help to enhance user privacy. For example a digital drivers license that is cryptographically signed with a BBS signature, allows the holder or subject of the license (acting as the Prover of the BBS scheme) to disclose different claims from their drivers license to different parties. Furthermore, the unlinkable presentations property of proofs generated by the scheme remove an important possible source of correlation for the holder across multiple presentations.
 
 # Additional Test Vectors
-
-## BLS12-381-SHAKE-256 Ciphersuite
-
-### Signature Test Vectors
-
-#### No Header Valid Signature
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.messages[9] }}'
-
-SK = 0x{{ $signatureFixtures.bls12-381-shake-256.signature010.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.header }}'
-
-B = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.trace.B }}'
-domain = 0x{{ $signatureFixtures.bls12-381-shake-256.signature010.trace.domain }}
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature010.signature }}'
-```
-
-#### Modified Message Signature
-
-The following fixture should fail signature validation due to the message value being different from what was signed.
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature002.messages[0] }}'
-
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature002.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature002.header }}'
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature002.signature }}'
-
-valid: {{ $signatureFixtures.bls12-381-shake-256.signature002.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-shake-256.signature002.result.reason }}
-```
-
-#### Extra Unsigned Message Signature
-
-The following fixture should fail signature validation due to an additional message being supplied that was not signed.
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature003.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-shake-256.signature003.messages[1] }}'
-
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature003.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature003.header }}'
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature003.signature }}'
-
-valid: {{ $signatureFixtures.bls12-381-shake-256.signature003.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-shake-256.signature003.result.reason }}
-```
-
-#### Missing Message Signature
-
-The following fixture should fail signature validation due to missing messages that were originally present during the signing (the presented signature was generated with all the messages in (#messages-1) as input).
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature005.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-shake-256.signature005.messages[1] }}'
-
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature005.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature005.header }}'
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature005.signature }}'
-
-valid: {{ $signatureFixtures.bls12-381-shake-256.signature005.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-shake-256.signature005.result.reason }}
-```
-
-#### Reordered Message Signature
-
-The following fixture should fail signature validation due to messages being re-ordered from the order in which they were signed.
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.messages[9] }}'
-
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.header }}'
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature006.signature }}'
-
-valid: {{ $signatureFixtures.bls12-381-shake-256.signature006.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-shake-256.signature006.result.reason }}
-```
-
-#### Wrong Public Key Signature
-
-The following fixture should fail signature validation due to public key used to verify is in-correct.
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.messages[9] }}'
-
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.header }}'
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature007.signature }}'
-
-valid: {{ $signatureFixtures.bls12-381-shake-256.signature007.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-shake-256.signature007.result.reason }}
-```
-
-#### Wrong Header Signature
-
-The following fixture should fail signature validation due to header value being modified from what was originally signed.
-
-```
-m_1 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.messages[9] }}'
-
-PK = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.header }}'
-
-signature = h'{{ $signatureFixtures.bls12-381-shake-256.signature008.signature }}'
-
-valid: {{ $signatureFixtures.bls12-381-shake-256.signature008.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-shake-256.signature008.result.reason }}
-```
-
-### Proof Test Vectors
-
-#### No Header Valid Proof
-
-```
-m_1 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[0] }}'
-m_2 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[1] }}'
-m_3 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[2] }}'
-m_4 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[3] }}'
-m_5 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[4] }}'
-m_6 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[5] }}'
-m_7 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[6] }}'
-m_8 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[7] }}'
-m_9 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[8] }}'
-m_10 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.messages[9] }}'
-
-public_key = h'{{ $proofFixtures.bls12-381-shake-256.proof014.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-shake-256.proof014.signature }}'
-header = h'{{ $proofFixtures.bls12-381-shake-256.proof014.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-shake-256.proof014.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-shake-256.proof014.disclosedIndexes }}
-
-T1 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-shake-256.proof014.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-shake-256.proof014.trace.domain }}
-
-proof = h'{{ $proofFixtures.bls12-381-shake-256.proof014.proof }}'
-```
-
-#### No Presentation Header Valid Proof
-
-```
-m_1 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[0] }}'
-m_2 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[1] }}'
-m_3 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[2] }}'
-m_4 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[3] }}'
-m_5 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[4] }}'
-m_6 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[5] }}'
-m_7 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[6] }}'
-m_8 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[7] }}'
-m_9 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[8] }}'
-m_10 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.messages[9] }}'
-
-public_key = h'{{ $proofFixtures.bls12-381-shake-256.proof015.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-shake-256.proof015.signature }}'
-header = h'{{ $proofFixtures.bls12-381-shake-256.proof015.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-shake-256.proof015.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-shake-256.proof015.disclosedIndexes }}
-
-T1 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-shake-256.proof015.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-shake-256.proof015.trace.domain }}
-
-proof = h'{{ $proofFixtures.bls12-381-shake-256.proof015.proof }}'
-```
-
-
-### Hash to Scalar Test Vectors
-
-Using the following input message,
-
-```
-msg = h'{{ $H2sFixture.bls12-381-shake-256.h2s.message }}'
-```
-
-And following dst value,
-
-```
-dst = h'{{ $H2sFixture.bls12-381-shake-256.h2s.dst }}'
-```
-
-We get the following scalar output from `hash_to_scalar` ((#hash-to-scalar)), encoded with I2OSP and represented in big endian order,
-
-```
-scalar = 0x{{ $H2sFixture.bls12-381-shake-256.h2s.scalar }}
-```
 
 ## BLS12-381-SHA-256 Ciphersuite
 
@@ -3647,13 +3094,6 @@ Proof Verification
     </author>
     <date year="2019" month="July"/>
   </front>
-</reference>
-
-<reference anchor="SHA3" target="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf">
- <front>
-   <title>SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions</title>
-   <author><organization>NIST</organization></author>
- </front>
 </reference>
 
 <reference anchor="SHA2" target="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">
