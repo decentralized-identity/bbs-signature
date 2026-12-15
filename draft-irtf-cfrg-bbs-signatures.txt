@@ -152,9 +152,8 @@ Table of Contents
        8.3.5.  Proof Fixtures
    9.  IANA Considerations
    10. Acknowledgements
-   11. References
-     11.1.  Normative References
-     11.2.  Informative References
+   11. Normative References
+   12. Informative References
    Appendix A.  The BLS12-381 Curve
      A.1.  Optimal Ate pairing
      A.2.  Point Encoding
@@ -2596,11 +2595,11 @@ Procedure:
    discrete-logarithm attacks and attacks against the assumptions
    underlying BBS signatures, to meet the desired security level of the
    application.  Section 7 specifies a ciphersuite using BLS12-381.  The
-   best estimates of this curve’s security against discrete-logarithm
-   attacks are approximately 117 bits [ZCASH-REVIEW].  This estimate
-   alone does not determine the concrete security of BBS signatures,
-   which also depends on the number of signatures available to an
-   adversary, as discussed in Section 6.1.
+   best estimates of this curve’ (U+2019)s security against discrete-
+   logarithm attacks are approximately 117 bits [ZCASH-REVIEW].  This
+   estimate alone does not determine the concrete security of BBS
+   signatures, which also depends on the number of signatures available
+   to an adversary, as discussed in Section 6.1.
 
 6.8.  Randomness Requirements
 
@@ -2930,7 +2929,8 @@ Procedure:
       point_to_octets_E1 procedure defined by this ciphersuite and hex
       encoded
 
-      P1 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.P1 }}'
+    P1 = h'a8ce256102840821a3e94ea9025e4662b205762f9776b3a766c872b948f1f
+            d225e7c59698588e70d11406d161b4e28c9'
 
    *  h: the optimal Ate pairing (Appendix A.2 of
       [I-D.irtf-cfrg-pairing-friendly-curves]), defined in Appendix A.1.
@@ -3038,16 +3038,18 @@ Procedure:
    stated).  All the listed messages represent hex-encoded octet
    strings.
 
-   m_1 = h'{{ $messages[0] }}'
-   m_2 = h'{{ $messages[1] }}'
-   m_3 = h'{{ $messages[2] }}'
-   m_4 = h'{{ $messages[3] }}'
-   m_5 = h'{{ $messages[4] }}'
-   m_6 = h'{{ $messages[5] }}'
-   m_7 = h'{{ $messages[6] }}'
-   m_8 = h'{{ $messages[7] }}'
-   m_9 = h'{{ $messages[8] }}'
-   m_10 = h'{{ $messages[9] }}'
+   m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+            5f02'
+   m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+            9b80'
+   m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+   m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+   m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+   m_6 = h'515ae153e22aae04ad16f759e07237b4'
+   m_7 = h'd183ddc6e2665aa4e2f088af'
+   m_8 = h'ac55fb33a75909ed'
+   m_9 = h'96012096'
+   m_10 = h''
 
 8.3.  BLS12381-SHA-256 Test Vectors
 
@@ -3059,11 +3061,13 @@ Procedure:
    Following the procedure defined in Section 3.4.1 with an input
    key_material value as follows
 
-key_material = h'{{ $KeyPairFixtures.bls12-381-sha-256.keypair.keyMaterial }}'
+key_material = h'746869732d49532d6a7573742d616e2d546573742d494b4d2d746f2
+                  d67656e65726174652d246528724074232d6b6579'
 
    the following key_info value
 
-  key_info = h'{{ $KeyPairFixtures.bls12-381-sha-256.keypair.keyInfo }}'
+key_info = h'746869732d49532d736f6d652d6b65792d6d657461646174612d746f2d6
+              2652d757365642d696e2d746573742d6b65792d67656e'
 
    and the following key_dst value, defined by api_id || KEYGEN_DST_,
    where api_id the identifier of the BBS Interface defined in
@@ -3071,16 +3075,19 @@ key_material = h'{{ $KeyPairFixtures.bls12-381-sha-256.keypair.keyMaterial }}'
    Section 7.3.1, meaning that api_id = BBS_BLS12381G1_XMD:SHA-
    256_SSWU_RO_H2G_HM2S_,
 
-   key_dst = h'{{ $KeyPairFixtures.bls12-381-sha-256.keypair.keyDst }}'
+key_dst = h'4242535f424c53313233383147315f584d443a5348412d3235365f535357
+             555f524f5f4832475f484d32535f4b455947454e5f4453545f'
 
    Outputs the following SK value
 
-SK = 0x{{ $KeyPairFixtures.bls12-381-sha-256.keypair.keyPair.secretKey }}
+ SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
 
    Following the procedure defined in Section 3.4.2 with an input SK
    value as above produces the following PK value
 
-PK = h'{{ $KeyPairFixtures.bls12-381-sha-256.keypair.keyPair.publicKey }}'
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
 
 8.3.2.  Map Messages to Scalars
 
@@ -3094,21 +3101,33 @@ PK = h'{{ $KeyPairFixtures.bls12-381-sha-256.keypair.keyPair.publicKey }}'
    value is encoded to octets using I2OSP and represented in big endian
    order,
 
-dst = h'{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.dst }}'
+dst = h'4242535f424c53313233383147315f584d443a5348412d3235365f535357555f
+         524f5f4832475f484d32535f4d41505f4d53475f544f5f5343414c41525f415
+         35f484153485f'
 
    The output scalars, encoded to octets using I2OSP and represented in
    big endian order, are the following,
 
-msg_scalar_1 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[0].scalar }}
-msg_scalar_2 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[1].scalar }}
-msg_scalar_3 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[2].scalar }}
-msg_scalar_4 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[3].scalar }}
-msg_scalar_5 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[4].scalar }}
-msg_scalar_6 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[5].scalar }}
-msg_scalar_7 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[6].scalar }}
-msg_scalar_8 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[7].scalar }}
-msg_scalar_9 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[8].scalar }}
-msg_scalar_10 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToScalarAsHash.cases[9].scalar }}
+msg_scalar_1 = 0x1cb5bb86114b34dc438a911617655a1db595abafac92f47c5001799
+                  cf624b430
+msg_scalar_2 = 0x154249d503c093ac2df516d4bb88b510d54fd97e8d7121aede420a2
+                  5d9521952
+msg_scalar_3 = 0x0c7c4c85cdab32e6fdb0de267b16fa3212733d4e3a3f0d0f7516575
+                  78b26fe22
+msg_scalar_4 = 0x4a196deafee5c23f630156ae13be3e46e53b7e39094d22877b8cba7
+                  f14640888
+msg_scalar_5 = 0x34c5ea4f2ba49117015a02c711bb173c11b06b3f1571b88a2952b93
+                  d0ed4cf7e
+msg_scalar_6 = 0x4045b39b83055cd57a4d0203e1660800fabe434004dbdc8730c21ce
+                  3f0048b08
+msg_scalar_7 = 0x064621da4377b6b1d05ecc37cf3b9dfc94b9498d7013dc5c4a82bf3
+                  bb1750743
+msg_scalar_8 = 0x34ac9196ace0a37e147e32319ea9b3d8cc7d21870d3c3ba07124685
+                  9cca49b02
+msg_scalar_9 = 0x57eb93f417c43200e9784fa5ea5a59168d3dbc38df707a13bb597c8
+                  71b2a5f74
+msg_scalar_10 = 0x08e3afeb2b4f2b5f907924ef42856616e6f2d5f1fb373736db1cca
+                   32707a7d16
 
 8.3.3.  Message Generators
 
@@ -3120,17 +3139,28 @@ msg_scalar_10 = 0x{{ $MapMessageToScalarFixtures.bls12-381-sha-256.MapMessageToS
    that the first one corresponds to Q_1, while the next 10, to the
    message generators H_1, ..., H_10).
 
-Q_1 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.Q1 }}'
-H_1 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[0] }}'
-H_2 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[1] }}'
-H_3 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[2] }}'
-H_4 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[3] }}'
-H_5 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[4] }}'
-H_6 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[5] }}'
-H_7 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[6] }}'
-H_8 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[7] }}'
-H_9 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[8] }}'
-H_10 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[9] }}'
+Q_1 = h'a9ec65b70a7fbe40c874c9eb041c2cb0a7af36ccec1bea48fa2ba4c2eb67ef7f
+         9ecb17ed27d38d27cdeddff44c8137be'
+H_1 = h'98cd5313283aaf5db1b3ba8611fe6070d19e605de4078c38df36019fbaad0bd2
+         8dd090fd24ed27f7f4d22d5ff5dea7d4'
+H_2 = h'a31fbe20c5c135bcaa8d9fc4e4ac665cc6db0226f35e737507e803044093f376
+         97a9d452490a970eea6f9ad6c3dcaa3a'
+H_3 = h'b479263445f4d2108965a9086f9d1fdc8cde77d14a91c856769521ad3344754c
+         c5ce90d9bc4c696dffbc9ef1d6ad1b62'
+H_4 = h'ac0401766d2128d4791d922557c7b4d1ae9a9b508ce266575244a8d6f32110d7
+         b0b7557b77604869633bb49afbe20035'
+H_5 = h'b95d2898370ebc542857746a316ce32fa5151c31f9b57915e308ee9d1de7db69
+         127d919e984ea0747f5223821b596335'
+H_6 = h'8f19359ae6ee508157492c06765b7df09e2e5ad591115742f2de9c08572bb284
+         5cbf03fd7e23b7f031ed9c7564e52f39'
+H_7 = h'abc914abe2926324b2c848e8a411a2b6df18cbe7758db8644145fefb0bf0a2d5
+         58a8c9946bd35e00c69d167aadf304c1'
+H_8 = h'80755b3eb0dd4249cbefd20f177cee88e0761c066b71794825c9997b551f2405
+         1c352567ba6c01e57ac75dff763eaa17'
+H_9 = h'82701eb98070728e1769525e73abff1783cedc364adb20c05c897a62f2ab2927
+         f86f118dcb7819a7b218d8f3fee4bd7f'
+H_10 = h'a1f229540474f4d6f1134761b92b788128c7ac8dc9b0c52d594931326796730
+          32ac7db3fb3d79b46b13c1c41ee495bca'
 
 8.3.4.  Signature Fixtures
 
@@ -3140,38 +3170,53 @@ H_10 = h'{{ $generatorFixtures.bls12-381-sha-256.generators.MsgGenerators[9] }}'
 
 8.3.4.1.  Valid Single Message Signature
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature001.messages[0] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature001.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature001.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature001.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
+header = h'11223344556677889900aabbccddeeff'
 
-B = h'{{ $signatureFixtures.bls12-381-sha-256.signature001.trace.B }}'
-domain = 0x{{ $signatureFixtures.bls12-381-sha-256.signature001.trace.domain }}
+B = h'92d264aed02bf23de022ebe778c4f929fddf829f504e451d011ed89a313b8167ac
+       947332e1648157ceffc6e6e41ab255'
+domain = 0x25d57fab92a8274c68fde5c3f16d4b275e4a156f211ae34b3ab32fbaf506e
+            d5c
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature001.signature }}'
+signature = h'84773160b824e194073a57493dac1a20b667af70cd2352d8af241c7765
+               8da5253aa8458317cca0eae615690d55b1f27164657dcafee1d5c1973
+               947aa70e2cfbb4c892340be5969920d0916067b4565a0'
 
 8.3.4.2.  Valid Multi-Message Signature
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.messages[9] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_6 = h'515ae153e22aae04ad16f759e07237b4'
+m_7 = h'd183ddc6e2665aa4e2f088af'
+m_8 = h'ac55fb33a75909ed'
+m_9 = h'96012096'
+m_10 = h''
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature004.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
+header = h'11223344556677889900aabbccddeeff'
 
-B = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.trace.B }}'
-domain = 0x{{ $signatureFixtures.bls12-381-sha-256.signature004.trace.domain }}
+B = h'84f48376f7df6af40bc329cf484cdbfd0b19d0b326fccab4e9d8f00d1dbcf48139
+       d498b19667f203cf8a1d1f8340c522'
+domain = 0x6272832582a0ac96e6fe53e879422f24c51680b25fbf17bad22a35ea93ce5
+            b47
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature004.signature }}'
+signature = h'8339b285a4acd89dec7777c09543a43e3cc60684b0a6f8ab335da4825c
+               96e1463e28f8c5f4fd0641d19cec5920d3a8ff4bedb6c9691454597bb
+               d298288abed3632078557b2ace7d44caed846e1a0a1e8'
 
 8.3.5.  Proof Fixtures
 
@@ -3202,115 +3247,209 @@ DST =
    count = 10) returned by the mocked_calculate_random_scalars operation
    will be,
 
-random_scalar_1 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[0] }}
-random_scalar_2 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[1] }}
-random_scalar_3 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[2] }}
-random_scalar_4 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[3] }}
-random_scalar_5 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[4] }}
-random_scalar_6 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[5] }}
-random_scalar_7 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[6] }}
-random_scalar_8 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[7] }}
-random_scalar_9 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[8] }}
-random_scalar_10 = 0x{{ $MockRngFixtures.bls12-381-sha-256.mockedRng.mockedScalars[9] }}
+random_scalar_1 = 0x04f8e2518993c4383957ad14eb13a023c4ad0c67d01ec86eeb90
+                     2e732ed6df3f
+random_scalar_2 = 0x5d87c1ba64c320ad601d227a1b74188a41a100325cecf0022372
+                     9863966392b1
+random_scalar_3 = 0x0444607600ac70482e9c983b4b063214080b9e808300aa4cc02a
+                     91b3a92858fe
+random_scalar_4 = 0x548cd11eae4318e88cda10b4cd31ae29d41c3a0b057196ee9cf3
+                     a69d471e4e94
+random_scalar_5 = 0x2264b06a08638b69b4627756a62f08e0dc4d8240c1b974c9c7db
+                     779a769892f4
+random_scalar_6 = 0x4d99352986a9f8978b93485d21525244b21b396cf61f1d71f7c4
+                     8e3fbc970a42
+random_scalar_7 = 0x5ed8be91662386243a6771fbdd2c627de31a44220e8d6f745bad
+                     5d99821a4880
+random_scalar_8 = 0x62ff1734b939ddd87beeb37a7bbcafa0a274cbc1b07384198f0e
+                     88398272208d
+random_scalar_9 = 0x05c2a0af016df58e844db8944082dcaf434de1b1e2e7136ec8a9
+                     9b939b716223
+random_scalar_10 = 0x485e2adab17b76f5334c95bf36c03ccf91cef77dcfcdc6b8a69
+                      e2090b3156663
 
    Note that the returned scalars will be unique for different count
    values, i.e., for different output lengths.
 
 8.3.5.1.  Valid Single Message Proof
 
-m_1 = h'{{ $proofFixtures.bls12-381-sha-256.proof001.messages[0] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
 
-public_key = h'{{ $proofFixtures.bls12-381-sha-256.proof001.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-sha-256.proof001.signature }}'
-header = h'{{ $proofFixtures.bls12-381-sha-256.proof001.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-sha-256.proof001.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-sha-256.proof001.disclosedIndexes }}
+public_key = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8f
+                a136f2851bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91a
+                a8d460acee0e96f1e7c4cfb12d3ff9ab5d5dc91c277db75c845d649e
+                f3c4f63aebc364cd55ded0c'
+signature = h'84773160b824e194073a57493dac1a20b667af70cd2352d8af241c7765
+               8da5253aa8458317cca0eae615690d55b1f27164657dcafee1d5c1973
+               947aa70e2cfbb4c892340be5969920d0916067b4565a0'
+header = h'11223344556677889900aabbccddeeff'
+presentation_header = h'bed231d880675ed101ead304512e043ade9958dd0241ea70
+                         b4b3957fba941501'
+revealed_indexes = [ 0 ]
 
 random scalars:
-    r1 = 0x{{ $proofFixtures.bls12-381-sha-256.proof001.trace.random_scalars.r1 }}
-    r2 = 0x{{ $proofFixtures.bls12-381-sha-256.proof001.trace.random_scalars.r2 }}
-    e_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof001.trace.random_scalars.e_tilde }}
-    r1_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof001.trace.random_scalars.r1_tilde }}
-    r3_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof001.trace.random_scalars.r3_tilde }}
-    m_tilde_scalars: {{ $proofFixtures.bls12-381-sha-256.proof001.trace.random_scalars.m_tilde_scalars }}
+    r1 = 0x60ca409f6b0563f687fc471c63d2819f446f39c23bb540925d9d4254ac58f
+            337
+    r2 = 0x2ceff4982de0c913090f75f081df5ec594c310bb48c17cfdaab5332a682ef
+            811
+    e_tilde = 0x6101c4404895f3dff87ab39c34cb995af07e7139e6b3847180ffdd1b
+                 c8c313cd
+    r1_tilde = 0x0dfcffd97a6ecdebef3c9c114b99d7a030c998d938905f357df6282
+                  2dee072e8
+    r3_tilde = 0x639e3417007d38e5d34ba8c511e836768ddc2669fdd3faff5c14ad2
+                  7ac2b2da1
+    m_tilde_scalars: [  ]
 
-T1 = h'{{ $proofFixtures.bls12-381-sha-256.proof001.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-sha-256.proof001.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-sha-256.proof001.trace.domain }}
+T1 = h'a862fa5d3ab4c264c22b8a02636fd4030e8b14ac20dee14e08fdb6cfc445432c0
+        8abb49ec111c1eb9d90abef50134a60'
+T2 = h'ab9543a6b04303e997621d3d5cbd85924e7e69da498a2a9e9d3a8b01f39259c9c
+        5920bd530de1d3b0afb99eb0c549d5a'
+domain = 0x25d57fab92a8274c68fde5c3f16d4b275e4a156f211ae34b3ab32fbaf506e
+            d5c
 
-proof = h'{{ $proofFixtures.bls12-381-sha-256.proof001.proof }}'
+proof = h'94916292a7a6bade28456c601d3af33fcf39278d6594b467e128a3f83686a1
+           04ef2b2fcf72df0215eeaf69262ffe8194a19fab31a82ddbe06908985abc4
+           c9825788b8a1610942d12b7f5debbea8985296361206dbace7af0cc834c80
+           f33e0aadaeea5597befbb651827b5eed5a66f1a959bb46cfd5ca1a817a144
+           75960f69b32c54db7587b5ee3ab665fbd37b506830a49f21d592f5e634f47
+           cee05a025a2f8f94e73a6c15f02301d1178a92873b6e8634bafe4983c3e15
+           a663d64080678dbf29417519b78af042be2b3e1c4d08b8d520ffab008cbaa
+           ca5671a15b22c239b38e940cfeaa5e72104576a9ec4a6fad78c532381aeaa
+           6fb56409cef56ee5c140d455feeb04426193c57086c9b6d397d9418'
 
 8.3.5.2.  Valid Multi-Message, All Messages Disclosed Proof
 
-m_1 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[0] }}'
-m_2 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[1] }}'
-m_3 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[2] }}'
-m_4 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[3] }}'
-m_5 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[4] }}'
-m_6 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[5] }}'
-m_7 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[6] }}'
-m_8 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[7] }}'
-m_9 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[8] }}'
-m_10 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.messages[9] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_6 = h'515ae153e22aae04ad16f759e07237b4'
+m_7 = h'd183ddc6e2665aa4e2f088af'
+m_8 = h'ac55fb33a75909ed'
+m_9 = h'96012096'
+m_10 = h''
 
-public_key = h'{{ $proofFixtures.bls12-381-sha-256.proof002.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-sha-256.proof002.signature }}'
-header = h'{{ $proofFixtures.bls12-381-sha-256.proof002.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-sha-256.proof002.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-sha-256.proof002.disclosedIndexes }}
+public_key = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8f
+                a136f2851bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91a
+                a8d460acee0e96f1e7c4cfb12d3ff9ab5d5dc91c277db75c845d649e
+                f3c4f63aebc364cd55ded0c'
+signature = h'8339b285a4acd89dec7777c09543a43e3cc60684b0a6f8ab335da4825c
+               96e1463e28f8c5f4fd0641d19cec5920d3a8ff4bedb6c9691454597bb
+               d298288abed3632078557b2ace7d44caed846e1a0a1e8'
+header = h'11223344556677889900aabbccddeeff'
+presentation_header = h'bed231d880675ed101ead304512e043ade9958dd0241ea70
+                         b4b3957fba941501'
+revealed_indexes = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ]
 
 random scalars:
-    r1 = 0x{{ $proofFixtures.bls12-381-sha-256.proof002.trace.random_scalars.r1 }}
-    r2 = 0x{{ $proofFixtures.bls12-381-sha-256.proof002.trace.random_scalars.r2 }}
-    e_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof002.trace.random_scalars.e_tilde }}
-    r1_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof002.trace.random_scalars.r1_tilde }}
-    r3_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof002.trace.random_scalars.r3_tilde }}
-    m_tilde_scalars: {{ $proofFixtures.bls12-381-sha-256.proof002.trace.random_scalars.m_tilde_scalars }}
+    r1 = 0x60ca409f6b0563f687fc471c63d2819f446f39c23bb540925d9d4254ac58f
+            337
+    r2 = 0x2ceff4982de0c913090f75f081df5ec594c310bb48c17cfdaab5332a682ef
+            811
+    e_tilde = 0x6101c4404895f3dff87ab39c34cb995af07e7139e6b3847180ffdd1b
+                 c8c313cd
+    r1_tilde = 0x0dfcffd97a6ecdebef3c9c114b99d7a030c998d938905f357df6282
+                  2dee072e8
+    r3_tilde = 0x639e3417007d38e5d34ba8c511e836768ddc2669fdd3faff5c14ad2
+                  7ac2b2da1
+    m_tilde_scalars: [  ]
 
-T1 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-sha-256.proof002.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-sha-256.proof002.trace.domain }}
+T1 = h'9881efa96b2411626d490e399eb1c06badf23c2c0760bd403f50f45a6b470c5a9
+        dbeef53a27916f2f165085a3878f1f4'
+T2 = h'b9f8cf9271d10a04ae7116ad021f4b69c435d20a5af10ddd8f5b1ec6b9b8b9160
+        5aca76a140241784b7f161e21dfc3e7'
+domain = 0x6272832582a0ac96e6fe53e879422f24c51680b25fbf17bad22a35ea93ce5
+            b47
 
-proof = h'{{ $proofFixtures.bls12-381-sha-256.proof002.proof }}'
+proof = h'b1f468aec2001c4f54cb56f707c6222a43e5803a25b2253e67b2210ab2ef9e
+           ab52db2d4b379935c4823281eaf767fd37b08ce80dc65de8f9769d27099ae
+           649ad4c9b4bd2cc23edcba52073a298087d2495e6d57aaae051ef741adf1c
+           bce65c64a73c8c97264177a76c4a03341956d2ae45ed3438ce598d5cda4f1
+           bf9507fecef47855480b7b30b5e4052c92a4360110c67327365763f5aa9fb
+           85ddcbc2975449b8c03db1216ca66b310f07d0ccf12ab460cdc6003b677fe
+           d36d0a23d0818a9d4d098d44f749e91008cf50e8567ef936704c8277b7710
+           f41ab7e6e16408ab520edc290f9801349aee7b7b4e318e6a76e028e1dea91
+           1e2e7baec6a6a174da1a22362717fbae1cd961d7bf4adce1d31c2ab'
 
 8.3.5.3.  Valid Multi-Message, Some Messages Disclosed Proof
 
-m_1 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[0] }}'
-m_2 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[1] }}'
-m_3 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[2] }}'
-m_4 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[3] }}'
-m_5 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[4] }}'
-m_6 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[5] }}'
-m_7 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[6] }}'
-m_8 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[7] }}'
-m_9 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[8] }}'
-m_10 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.messages[9] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_6 = h'515ae153e22aae04ad16f759e07237b4'
+m_7 = h'd183ddc6e2665aa4e2f088af'
+m_8 = h'ac55fb33a75909ed'
+m_9 = h'96012096'
+m_10 = h''
 
-public_key = h'{{ $proofFixtures.bls12-381-sha-256.proof003.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-sha-256.proof003.signature }}'
-header = h'{{ $proofFixtures.bls12-381-sha-256.proof003.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-sha-256.proof003.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-sha-256.proof003.disclosedIndexes }}
+public_key = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8f
+                a136f2851bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91a
+                a8d460acee0e96f1e7c4cfb12d3ff9ab5d5dc91c277db75c845d649e
+                f3c4f63aebc364cd55ded0c'
+signature = h'8339b285a4acd89dec7777c09543a43e3cc60684b0a6f8ab335da4825c
+               96e1463e28f8c5f4fd0641d19cec5920d3a8ff4bedb6c9691454597bb
+               d298288abed3632078557b2ace7d44caed846e1a0a1e8'
+header = h'11223344556677889900aabbccddeeff'
+presentation_header = h'bed231d880675ed101ead304512e043ade9958dd0241ea70
+                         b4b3957fba941501'
+revealed_indexes = [ 0, 2, 4, 6 ]
 
 random scalars:
-    r1 = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.r1 }}
-    r2 = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.r2 }}
-    e_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.e_tilde }}
-    r1_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.r1_tilde }}
-    r3_tilde = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.r3_tilde }}
+    r1 = 0x44679831fe60eca50938ef0e812e2a9284ad7971b6932a38c7303538b712e
+            457
+    r2 = 0x6481692f89086cce11779e847ff884db8eebb85a13e81b2d0c79d6c106206
+            9d8
+    e_tilde = 0x721ce4c4c148a1d5826f326af6fd6ac2844f29533ba4127c3a43d222
+                 d51b7081
+    r1_tilde = 0x1ecfaf5a079b0504b00a1f0d6fe8857291dd798291d7ad7454b3981
+                  14393f37f
+    r3_tilde = 0x0a4b3d59b34707bb9999bc6e2a6d382a2d2e214bff36ecd88639a14
+                  124b1622e
     m_tilde_scalars:
-        m~_1 = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.m_tilde_scalars[0] }}
-        m~_3 = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.m_tilde_scalars[1] }}
-        m~_5 = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.m_tilde_scalars[2] }}
-        m~_7 = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.m_tilde_scalars[3] }}
-        m~_8 = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.m_tilde_scalars[4] }}
-        m~_9 = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.random_scalars.m_tilde_scalars[5] }}
+        m~_1 = 0x7217411a9e329c7a5705e8db552274646e2949d62c288d7537dd62b
+                  c284715e4
+        m~_3 = 0x67d4d43660746759f598caac106a2b5f58ccd1c3eefaec31841a4f7
+                  7d2548870
+        m~_5 = 0x715d965b1c3912d20505b381470ff1a528700b673e50ba89fd287e1
+                  3171cc137
+        m~_7 = 0x4d3281a149674e58c9040fc7a10dd92cb9c7f76f6f0815a1afc3b09
+                  d74b92fe4
+        m~_8 = 0x438feebaa5894ca0da49992df2c97d872bf153eab07e08ff73b2813
+                  1c46ff415
+        m~_9 = 0x602b723c8bbaec1b057d70f18269ae5e6de6197a5884967b03b933f
+                  a80006121
 
-T1 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-sha-256.proof003.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-sha-256.proof003.trace.domain }}
+T1 = h'84719c2b5bb275ee74913dbf95fb9054f690c8e4035f1259e184e9024544bc4bb
+        ea9c244e7897f9db7c82b7b14b27d28'
+T2 = h'8f5f191c956aefd5c960e57d2dfbab6761eb0ebc5efdba1aca1403dcc19e05296
+        b16c9feb7636cb4ef2a360c5a148483'
+domain = 0x6272832582a0ac96e6fe53e879422f24c51680b25fbf17bad22a35ea93ce5
+            b47
 
-proof = h'{{ $proofFixtures.bls12-381-sha-256.proof003.proof }}'
+proof = h'a2ed608e8e12ed21abc2bf154e462d744a367c7f1f969bdbf784a2a134c7db
+           2d340394223a5397a3011b1c340ebc415199462ba6f31106d8a6da8b513b3
+           7a47afe93c9b3474d0d7a354b2edc1b88818b063332df774c141f7a07c48f
+           e50d452f897739228c88afc797916dca01e8f03bd9c5375c7a7c59996e514
+           bb952a436afd24457658acbaba5ddac2e693ac481356918cd38025d86b286
+           50e909defe9604a7259f44386b861608be742af7775a2e71a6070e5836f5f
+           54dc43c60096834a5b6da295bf8f081f72b7cdf7f3b4347fb3ff19edaa9e7
+           4055c8ba46dbcb7594fb2b06633bb5324192eb9be91be0d33e453b4d31274
+           59de59a5e2193c900816f049a02cb9127dac894418105fa1641d5a206ec9c
+           42177af9316f433417441478276ca0303da8f941bf2e0222a43251cf5c2bf
+           6eac1961890aa740534e519c1767e1223392a3a286b0f4d91f7f25217a786
+           2b8fcc1810cdcfddde2a01c80fcc90b632585fec12dc4ae8fea1918e9ddeb
+           9414623a457e88f53f545841f9d5dcb1f8e160d1560770aa79d65e2eca8ed
+           eaecb73fb7e995608b820c4a64de6313a370ba05dc25ed7c1d18519208496
+           3652f2870341bdaa4b1a37f8c06348f38a4f80c5a2650a21d59f09e8305dc
+           d3fc3ac30e2a'
 
 9.  IANA Considerations
 
@@ -3337,9 +3476,7 @@ proof = h'{{ $proofFixtures.bls12-381-sha-256.proof003.proof }}'
    Antoine Dumanois, Andrea Flamini, Alexandros Zacharakis, and Anja
    Lehmann for their crucial contributions to this document.
 
-11.  References
-
-11.1.  Normative References
+11.  Normative References
 
    [DRBG]     NIST, "Recommendation for Random Number Generation Using
               Deterministic Random Bit Generators",
@@ -3375,7 +3512,7 @@ proof = h'{{ $proofFixtures.bls12-381-sha-256.proof003.proof }}'
               <https://nvlpubs.nist.gov/nistpubs/FIPS/
               NIST.FIPS.180-4.pdf>.
 
-11.2.  Informative References
+12.  Informative References
 
    [ADR02]    An, J. H., Dodis, Y., and T. Rabin, "On the Security of
               Joint Signature and Encryption", In EUROCRYPT,
@@ -3866,58 +4003,76 @@ C.1.1.  Signature Test Vectors
 
 C.1.1.1.  No Header Valid Signature
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.messages[9] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_6 = h'515ae153e22aae04ad16f759e07237b4'
+m_7 = h'd183ddc6e2665aa4e2f088af'
+m_8 = h'ac55fb33a75909ed'
+m_9 = h'96012096'
+m_10 = h''
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature010.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
+header = h''
 
-B = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.trace.B }}'
-domain = 0x{{ $signatureFixtures.bls12-381-sha-256.signature010.trace.domain }}
+B = h'98e38eadb6a2232cf91f41861089cda14d7e3ddef0c6eaba4d11a2732f66408f39
+       4d58301ffcc8fcfb3c89bb75136f61'
+domain = 0x41c5fe0290d0da734ce9bba57bfe0dfc14f3f9cfef18a0d7438cf2075fd71
+            cc7
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature010.signature }}'
+signature = h'8c87e2080859a97299c148427cd2fcf390d24bea850103a97488790392
+               62ecf4f42206f6ef767f298b6a96b424c1e86c26f8fba62212d0e05b9
+               5261c2cc0e5fdc63a32731347e810fd12e9c58355aa0d'
 
 C.1.1.2.  Modified Message Signature
 
    The following fixture should fail signature validation due to the
    message value being different from what was signed.
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature002.messages[0] }}'
+m_1 = h''
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature002.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature002.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature002.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
+header = h'11223344556677889900aabbccddeeff'
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature002.signature }}'
+signature = h'84773160b824e194073a57493dac1a20b667af70cd2352d8af241c7765
+               8da5253aa8458317cca0eae615690d55b1f27164657dcafee1d5c1973
+               947aa70e2cfbb4c892340be5969920d0916067b4565a0'
 
-valid: {{ $signatureFixtures.bls12-381-sha-256.signature002.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-sha-256.signature002.result.reason }}
+valid: false
+reason: modified message
 
 C.1.1.3.  Extra Unsigned Message Signature
 
    The following fixture should fail signature validation due to an
    additional message being supplied that was not signed.
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature003.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-sha-256.signature003.messages[1] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature003.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature003.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature003.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
+header = h'11223344556677889900aabbccddeeff'
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature003.signature }}'
+signature = h'84773160b824e194073a57493dac1a20b667af70cd2352d8af241c7765
+               8da5253aa8458317cca0eae615690d55b1f27164657dcafee1d5c1973
+               947aa70e2cfbb4c892340be5969920d0916067b4565a0'
 
-valid: {{ $signatureFixtures.bls12-381-sha-256.signature003.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-sha-256.signature003.result.reason }}
+valid: false
+reason: extra unsigned message
 
 C.1.1.4.  Missing Message Signature
 
@@ -3926,160 +4081,237 @@ C.1.1.4.  Missing Message Signature
    presented signature was generated with all the messages in
    Section 8.2 as input).
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature005.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-sha-256.signature005.messages[1] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature005.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature005.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature005.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
+header = h'11223344556677889900aabbccddeeff'
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature005.signature }}'
+signature = h'8339b285a4acd89dec7777c09543a43e3cc60684b0a6f8ab335da4825c
+               96e1463e28f8c5f4fd0641d19cec5920d3a8ff4bedb6c9691454597bb
+               d298288abed3632078557b2ace7d44caed846e1a0a1e8'
 
-valid: {{ $signatureFixtures.bls12-381-sha-256.signature005.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-sha-256.signature005.result.reason }}
+valid: false
+reason: missing messages
 
 C.1.1.5.  Reordered Message Signature
 
    The following fixture should fail signature validation due to
    messages being re-ordered from the order in which they were signed.
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.messages[9] }}'
+m_1 = h''
+m_2 = h'96012096'
+m_3 = h'ac55fb33a75909ed'
+m_4 = h'd183ddc6e2665aa4e2f088af'
+m_5 = h'515ae153e22aae04ad16f759e07237b4'
+m_6 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_7 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_8 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_9 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_10 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a45f0
+          2'
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature006.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
+header = h'11223344556677889900aabbccddeeff'
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature006.signature }}'
+signature = h'8339b285a4acd89dec7777c09543a43e3cc60684b0a6f8ab335da4825c
+               96e1463e28f8c5f4fd0641d19cec5920d3a8ff4bedb6c9691454597bb
+               d298288abed3632078557b2ace7d44caed846e1a0a1e8'
 
-valid: {{ $signatureFixtures.bls12-381-sha-256.signature006.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-sha-256.signature006.result.reason }}
+valid: false
+reason: re-ordered messages
 
 C.1.1.6.  Wrong Public Key Signature
 
    The following fixture should fail signature validation due to public
    key used to verify is in-correct.
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.messages[9] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_6 = h'515ae153e22aae04ad16f759e07237b4'
+m_7 = h'd183ddc6e2665aa4e2f088af'
+m_8 = h'ac55fb33a75909ed'
+m_9 = h'96012096'
+m_10 = h''
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature007.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'b064bd8d1ba99503cbb7f9d7ea00bce877206a85b1750e5583dd9399828a4d206
+        10cb937ea928d90404c239b2835ffb104220a9c66a4c9ed3b54c0cac9ea465d0
+        429556b438ceefb59650ddf67e7a8f103677561b7ef7fe3c3357ec6b94d41c6'
+header = h'11223344556677889900aabbccddeeff'
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature007.signature }}'
+signature = h'8339b285a4acd89dec7777c09543a43e3cc60684b0a6f8ab335da4825c
+               96e1463e28f8c5f4fd0641d19cec5920d3a8ff4bedb6c9691454597bb
+               d298288abed3632078557b2ace7d44caed846e1a0a1e8'
 
-valid: {{ $signatureFixtures.bls12-381-sha-256.signature007.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-sha-256.signature007.result.reason }}
+valid: false
+reason: wrong public key
 
 C.1.1.7.  Wrong Header Signature
 
    The following fixture should fail signature validation due to header
    value being modified from what was originally signed.
 
-m_1 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[0] }}'
-m_2 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[1] }}'
-m_3 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[2] }}'
-m_4 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[3] }}'
-m_5 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[4] }}'
-m_6 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[5] }}'
-m_7 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[6] }}'
-m_8 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[7] }}'
-m_9 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[8] }}'
-m_10 = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.messages[9] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_6 = h'515ae153e22aae04ad16f759e07237b4'
+m_7 = h'd183ddc6e2665aa4e2f088af'
+m_8 = h'ac55fb33a75909ed'
+m_9 = h'96012096'
+m_10 = h''
 
-SK = 0x{{ $signatureFixtures.bls12-381-sha-256.signature008.signerKeyPair.secretKey }}
-PK = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.signerKeyPair.publicKey }}'
-header = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.header }}'
+SK = 0x60e55110f76883a13d030b2f6bd11883422d5abde717569fc0731f51237169fc
+PK = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8fa136f285
+        1bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91aa8d460acee0e96f1
+        e7c4cfb12d3ff9ab5d5dc91c277db75c845d649ef3c4f63aebc364cd55ded0c'
+header = h'ffeeddccbbaa00998877665544332211'
 
-signature = h'{{ $signatureFixtures.bls12-381-sha-256.signature008.signature }}'
+signature = h'8339b285a4acd89dec7777c09543a43e3cc60684b0a6f8ab335da4825c
+               96e1463e28f8c5f4fd0641d19cec5920d3a8ff4bedb6c9691454597bb
+               d298288abed3632078557b2ace7d44caed846e1a0a1e8'
 
-valid: {{ $signatureFixtures.bls12-381-sha-256.signature008.result.valid }}
-reason: {{ $signatureFixtures.bls12-381-sha-256.signature008.result.reason }}
+valid: false
+reason: different header
 
 C.1.2.  Proof Test Vectors
 
 C.1.2.1.  No Header Valid Proof
 
-m_1 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[0] }}'
-m_2 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[1] }}'
-m_3 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[2] }}'
-m_4 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[3] }}'
-m_5 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[4] }}'
-m_6 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[5] }}'
-m_7 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[6] }}'
-m_8 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[7] }}'
-m_9 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[8] }}'
-m_10 = h'{{ $proofFixtures.bls12-381-sha-256.proof014.messages[9] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_6 = h'515ae153e22aae04ad16f759e07237b4'
+m_7 = h'd183ddc6e2665aa4e2f088af'
+m_8 = h'ac55fb33a75909ed'
+m_9 = h'96012096'
+m_10 = h''
 
-public_key = h'{{ $proofFixtures.bls12-381-sha-256.proof014.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-sha-256.proof014.signature }}'
-header = h'{{ $proofFixtures.bls12-381-sha-256.proof014.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-sha-256.proof014.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-sha-256.proof014.disclosedIndexes }}
+public_key = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8f
+                a136f2851bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91a
+                a8d460acee0e96f1e7c4cfb12d3ff9ab5d5dc91c277db75c845d649e
+                f3c4f63aebc364cd55ded0c'
+signature = h'8c87e2080859a97299c148427cd2fcf390d24bea850103a97488790392
+               62ecf4f42206f6ef767f298b6a96b424c1e86c26f8fba62212d0e05b9
+               5261c2cc0e5fdc63a32731347e810fd12e9c58355aa0d'
+header = h''
+presentation_header = h'bed231d880675ed101ead304512e043ade9958dd0241ea70
+                         b4b3957fba941501'
+revealed_indexes = [ 0, 2, 4, 6 ]
 
-T = h'{{ $proofFixtures.bls12-381-sha-256.proof014.trace.T }}'
-domain = 0x{{ $proofFixtures.bls12-381-sha-256.proof014.trace.domain }}
-challenge = 0x{{ $proofFixtures.bls12-381-sha-256.proof014.trace.challenge }}
+T = h''
+domain = 0x41c5fe0290d0da734ce9bba57bfe0dfc14f3f9cfef18a0d7438cf2075fd71
+            cc7
+challenge = 0x4a70506add5b2eb0be9ff66e3ea8deae666f198edfbb1391c6834e6df4
+               f1026d
 
-proof = h'{{ $proofFixtures.bls12-381-sha-256.proof014.proof }}'
+proof = h'81925c2e525d9fbb0ba95b438b5a13fff5874c7c0515c193628d7d143ddc3b
+           b487771ad73658895997a88dd5b254ed29abc019bfca62c09b8dafb37e5f0
+           9b1d380e084ec3623d071ec38d6b8602af93aa0ddbada307c9309cca86be1
+           6db53dc7ac310574f509c712bb1a181d64ea3c1ee075c018a2bc773e2480b
+           5c033ccb9bfea5af347a88ab83746c9342ba76db3675ff70ce9006d166fd8
+           13a81b448a632216521c864594f3f92965974914992f8d1845230915b1168
+           0cf44b25886c5670904ac2d88255c8c31aea7b072e9c4eb7e4c3fdd38836a
+           e9d2e9fa271c8d9fd42f669a9938aeeba9d8ae613bf11f489ce947616f5cb
+           aee95511dfaa5c73d85e4ddd2f29340f821dc2fb40db3eae5f5bc08467eb1
+           95e38d7d436b63e556ea653168282a23b53d5792a107f85b1203f82aab46f
+           6940650760e5b320261ffc0ca5f15917b51e7d2ad4bcbec94de792e229db6
+           63abff23af392a5e73ce115c27e8492ec24a0815091c69874dbd9dae2d2ee
+           d000810c748a798a78a804a39034c6e745cee455812cc982eea7105948b2c
+           b55b82278a77237fcbec4748e2d2255af0994dd09dba8ac60515a39b24632
+           a2c1c840c4a70506add5b2eb0be9ff66e3ea8deae666f198edfbb1391c683
+           4e6df4f1026d'
 
 C.1.2.2.  No Presentation Header Valid Proof
 
-m_1 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[0] }}'
-m_2 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[1] }}'
-m_3 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[2] }}'
-m_4 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[3] }}'
-m_5 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[4] }}'
-m_6 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[5] }}'
-m_7 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[6] }}'
-m_8 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[7] }}'
-m_9 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[8] }}'
-m_10 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.messages[9] }}'
+m_1 = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+         5f02'
+m_2 = h'c344136d9ab02da4dd5908bbba913ae6f58c2cc844b802a6f811f5fb075f
+         9b80'
+m_3 = h'7372e9daa5ed31e6cd5c825eac1b855e84476a1d94932aa348e07b73'
+m_4 = h'77fe97eb97a1ebe2e81e4e3597a3ee740a66e9ef2412472c'
+m_5 = h'496694774c5604ab1b2544eababcf0f53278ff50'
+m_6 = h'515ae153e22aae04ad16f759e07237b4'
+m_7 = h'd183ddc6e2665aa4e2f088af'
+m_8 = h'ac55fb33a75909ed'
+m_9 = h'96012096'
+m_10 = h''
 
-public_key = h'{{ $proofFixtures.bls12-381-sha-256.proof015.signerPublicKey }}'
-signature = h'{{ $proofFixtures.bls12-381-sha-256.proof015.signature }}'
-header = h'{{ $proofFixtures.bls12-381-sha-256.proof015.header }}'
-presentation_header = h'{{ $proofFixtures.bls12-381-sha-256.proof015.presentationHeader }}'
-revealed_indexes = {{ $proofFixtures.bls12-381-sha-256.proof015.disclosedIndexes }}
+public_key = h'a820f230f6ae38503b86c70dc50b61c58a77e45c39ab25c0652bbaa8f
+                a136f2851bd4781c9dcde39fc9d1d52c9e60268061e7d7632171d91a
+                a8d460acee0e96f1e7c4cfb12d3ff9ab5d5dc91c277db75c845d649e
+                f3c4f63aebc364cd55ded0c'
+signature = h'8339b285a4acd89dec7777c09543a43e3cc60684b0a6f8ab335da4825c
+               96e1463e28f8c5f4fd0641d19cec5920d3a8ff4bedb6c9691454597bb
+               d298288abed3632078557b2ace7d44caed846e1a0a1e8'
+header = h'11223344556677889900aabbccddeeff'
+presentation_header = h''
+revealed_indexes = [ 0, 2, 4, 6 ]
 
-T1 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.trace.T1 }}'
-T2 = h'{{ $proofFixtures.bls12-381-sha-256.proof015.trace.T2 }}'
-domain = 0x{{ $proofFixtures.bls12-381-sha-256.proof015.trace.domain }}
+T1 = h'84719c2b5bb275ee74913dbf95fb9054f690c8e4035f1259e184e9024544bc4bb
+        ea9c244e7897f9db7c82b7b14b27d28'
+T2 = h'8f5f191c956aefd5c960e57d2dfbab6761eb0ebc5efdba1aca1403dcc19e05296
+        b16c9feb7636cb4ef2a360c5a148483'
+domain = 0x6272832582a0ac96e6fe53e879422f24c51680b25fbf17bad22a35ea93ce5
+            b47
 
-proof = h'{{ $proofFixtures.bls12-381-sha-256.proof015.proof }}'
+proof = h'a2ed608e8e12ed21abc2bf154e462d744a367c7f1f969bdbf784a2a134c7db
+           2d340394223a5397a3011b1c340ebc415199462ba6f31106d8a6da8b513b3
+           7a47afe93c9b3474d0d7a354b2edc1b88818b063332df774c141f7a07c48f
+           e50d452f897739228c88afc797916dca01e8f03bd9c5375c7a7c59996e514
+           bb952a436afd24457658acbaba5ddac2e693ac48135672556358e78b5398f
+           1a547a2a98dfe16230f244ba742dea737e4f810b4d94e03ac068ef840aaad
+           f12b2ed51d3fb774c2a0a620019fd1f39c52c6f89a0e6067e3039413a9112
+           9791b2af215a82ad2356b6bc305c1d7a828fe519619dd026eaaf07ea81cee
+           52b21aab3e8320519bf37c2bb228a8b580f899d84327bdc5e84a66000e8ba
+           c17d2fa039bb2246c8eacc623ccd9eb26e184a96a9e3a6702e1dbafe19477
+           2394b05251f72bcd2d20f542b15b2406f899791f6f285c7b469e7c7b96241
+           47f305c38c903273a949f6e85b9774aeeccfafa432e2cdd7c8f97d1687741
+           ed30d725444428dd87d9884711d9a46baaf0c04b03a2a228b7033be084188
+           0134b03b15f698756eca5f37503a0411a9586d3027a8b8b9118e95a9949b2
+           719e85e4a669d9e4b7bb6d4544c8cc558c30d79f9c85a87e1a95611400b7c
+           7dac5673d800'
 
 C.1.3.  Hash to Scalar Test Vectors
 
    Using the following input message,
 
-   msg = h'{{ $H2sFixture.bls12-381-sha-256.h2s.message }}'
+   msg = h'9872ad089e452c7b6e283dfac2a80d58e8d0ff71cc4d5e310a1debdda4a4
+            5f02'
 
    And following dst value,
 
-   dst = h'{{ $H2sFixture.bls12-381-sha-256.h2s.dst }}'
+dst = h'4242535f424c53313233383147315f584d443a5348412d3235365f535357555f
+         524f5f4832475f484d32535f4832535f'
 
    We get the following scalar output from hash_to_scalar
    (Section 4.2.2), encoded with I2OSP and represented in big endian
    order,
 
-   scalar = 0x{{ $H2sFixture.bls12-381-sha-256.h2s.scalar }}
+scalar = 0x0f90cbee27beb214e6545becb8404640d3612da5d6758dffeccd77ed71698
+            07c
 
 Appendix D.  Proof Generation and Verification Algorithmic Explanation
 
