@@ -1814,7 +1814,7 @@ In addition, ciphersuites MUST specify unique domain separation tags for hash\_t
 
 ## Choice of Underlying Curve
 
-BBS signatures can be instantiated using pairing-friendly curves suitable for type 3 pairings. Curve selection must account for both discrete-logarithm attacks and attacks against the assumptions underlying BBS signatures, to meet the desired security level of the application. (#ciphersuites) specifies ciphersuites using BLS12-381. The best estimates of this curve’s security against discrete-logarithm attacks are approximately 117 bits [@ZCASH-REVIEW]. This estimate alone does not determine the concrete security of BBS signatures, which also depends on the number of signatures available to an adversary, as discussed in (#security-level-and-underlying-assumptions).
+BBS signatures can be instantiated using pairing-friendly curves suitable for type 3 pairings. Curve selection must account for both discrete-logarithm attacks and attacks against the assumptions underlying BBS signatures, to meet the desired security level of the application. (#ciphersuites) specifies a ciphersuite using BLS12-381. The best estimates of this curve’s security against discrete-logarithm attacks are approximately 117 bits [@ZCASH-REVIEW]. This estimate alone does not determine the concrete security of BBS signatures, which also depends on the number of signatures available to an adversary, as discussed in (#security-level-and-underlying-assumptions).
 
 ## Randomness Requirements
 
@@ -2408,7 +2408,7 @@ Given a point `P` of `G1`, and a point `Q` of `G2`, the output `h(P, Q)` where `
 
 ## Point Encoding
 
-This section defines point encoding and decoding procedures for BLS12-381. Although more flexible point encoding procedures may exist (for example [@I-D.ietf-lwig-curve-representations]), the vast majority of current libraries implementing BLS12-381 use (most of them explicitly) the encoding method defined in Appendix C of [@I-D.irtf-cfrg-pairing-friendly-curves]. For this reason, the ciphersuites defined in (#bls12-381-ciphersuites), use those encoding and decoding procedures. For completeness, those operations are defined in this section as well. See [@I-D.irtf-cfrg-pairing-friendly-curves] for a more detailed explanation of the encoding and decoding steps. Note also that we will only consider compressed point encoding (in contrast to [@I-D.irtf-cfrg-pairing-friendly-curves], which supports both compressed and uncompressed point encoding).
+This section defines point encoding and decoding procedures for BLS12-381. Although more flexible point encoding procedures may exist (for example [@I-D.ietf-lwig-curve-representations]), the vast majority of current libraries implementing BLS12-381 use (most of them explicitly) the encoding method defined in Appendix C of [@I-D.irtf-cfrg-pairing-friendly-curves]. For this reason, the ciphersuite defined in (#bls12-381-ciphersuites) uses those encoding and decoding procedures. For completeness, those operations are defined in this section as well. See [@I-D.irtf-cfrg-pairing-friendly-curves] for a more detailed explanation of the encoding and decoding steps. Note also that we will only consider compressed point encoding (in contrast to [@I-D.irtf-cfrg-pairing-friendly-curves], which supports both compressed and uncompressed point encoding).
 
 In this section we will use the following notation,
 
@@ -3085,6 +3085,11 @@ Proof Verification
 * Further clarification of curve security estimation.
 * Further clarification of the meaning of "unlinkability".
 * Add to Acknowledgements.
+
+-16
+
+* Remove the BLS12-381-SHAKE-256 ciphersuite, together with its hash-to-curve suite definition and test vectors.
+* Add rules for defining new ciphersuites in other documents, including ciphersuites that define their own proof operations.
 
 <reference anchor="Bowe19" target="https://eprint.iacr.org/2019/814">
   <front>
