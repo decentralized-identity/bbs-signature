@@ -2508,7 +2508,7 @@ Let `m_byte = s_string[0] AND 0xE0`, where `AND` is computed bitwise. If `m_byte
 
 In the most general sense BBS signatures can be used in any application where a cryptographically secured token is required but correlation caused by usage of the token is un-desirable.
 
-For example in protocols like OAuth2.0 the most commonly used form of the access token leverages the JWT format alongside conventional cryptographic primitives such as traditional digital signatures or HMACs. These access tokens are then used by a relying party to prove authority to a resource server during a request. However, because the access token is most commonly sent by value as it was issued by the authorization server (e.g., in a bearer style scheme), the access token can act as a source of strong correlation for the relying party. Relevant prior art can be found [here](https://www.ietf.org/archive/id/draft-private-access-tokens-01.html).
+For example in protocols like OAuth2.0 the most commonly used form of the access token leverages the JWT format alongside conventional cryptographic primitives such as traditional digital signatures or HMACs. These access tokens are then used by a relying party to prove authority to a resource server during a request. However, because the access token is most commonly sent by value as it was issued by the authorization server (e.g., in a bearer style scheme), the access token can act as a source of strong correlation for the relying party. Relevant prior art is standardized as Privacy Pass in [@RFC9576] and [@RFC9578].
 
 BBS Signatures due to their unique properties removes this source of correlation but maintains the same set of guarantees required by a resource server to validate an access token back to its relevant authority (note that an approach to signing JSON tokens with BBS that may be of relevance is the JSON Web Proofs (JWP) format and serialization described in [@I-D.ietf-jose-json-web-proof]). In the context of a protocol like OAuth2.0 the access token issued by the authorization server would feature a BBS Signature, however instead of the relying party providing this access token as issued, in their request to a resource server, they generate a unique proof from the original access token and include that in the request instead, thus removing this vector of correlation.
 
@@ -3171,7 +3171,7 @@ Proof Verification
     <author initials="J." surname="Traore" fullname="Jacques Traore">
       <organization>Orange Labs</organization>
     </author>
-    <date year="1016"/>
+    <date year="2016"/>
   </front>
   <seriesInfo name="In" value="International Conference on Selected Areas in Cryptography"/>
 </reference>
@@ -3291,18 +3291,11 @@ Proof Verification
 </reference>
 
 
-<reference anchor="ISO8601" target="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf">
+<reference anchor="ISO8601" target="https://www.iso.org/standard/70907.html">
  <front>
    <title>Date and time - Representations for information interchange - Part 1: Basic rules</title>
    <author><organization>ISO</organization></author>
- </front>
-</reference>
-
-
-<reference anchor="UPROVE" target="https://github.com/microsoft/uprove-node-reference/blob/main/doc/U-Prove%20Cryptographic%20Specification%20V1.1%20Revision%205.pdf">
- <front>
-   <title>U-Prove Cryptographic Specification V1.1 Revision 5</title>
-   <author><organization>Microsoft Research</organization></author>
+   <date year="2019" month="February"/>
  </front>
 </reference>
 
@@ -3310,10 +3303,10 @@ Proof Verification
  <front>
    <title>Tor: The Second-Generation Onion Router</title>
    <author initials="R." surname="Dingledine" fullname="Roger Dingledine">
-    <organization>The Free Haven Projecth</organization>
+    <organization>The Free Haven Project</organization>
    </author>
    <author initials="N." surname="Mathewson" fullname="Nick Mathewson">
-    <organization>The Free Haven Projecth</organization>
+    <organization>The Free Haven Project</organization>
    </author>
    <author initials="P." surname="Syverson" fullname="Paul Syverson">
     <organization>Naval Research Lab</organization>
